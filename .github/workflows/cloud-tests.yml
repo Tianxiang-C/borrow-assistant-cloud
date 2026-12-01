@@ -1,0 +1,53 @@
+name: Cloud tests (offline)
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cloud-tests-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - run: node --test cloud/*.test.mjs
+      - name: Install pinned credential scanner
+        id: scanner
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/borrow-scanner"
+          cd "$RUNNER_TEMP/borrow-scanner"
+          curl --fail --silent --show-error --location --retry 2 \
+            --proto '=https' \
+            'https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz' \
+            -o scanner.tar.gz
+          echo '551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  scanner.tar.gz' | sha256sum -c -
+          tar -xzf scanner.tar.gz gitleaks
+          ./gitleaks version
+      - name: Scan exact candidate snapshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir="$(mktemp -d)"
+          git archive HEAD | tar -xf - -C "$dir"
+          code=0
+          "$RUNNER_TEMP/borrow-scanner/gitleaks" dir "$dir" --redact=100 --no-banner \
+            --report-format=json --report-path="$RUNNER_TEMP/borrow-snapshot-report.json" \
+            >"$RUNNER_TEMP/borrow-snapshot-scan.log" 2>&1 || code=$?
+          if [ "$code" -eq 0 ]; then
+            echo 'Candidate snapshot: PASS (no detected credentials)'
+          else
+            echo "Candidate snapshot: blocked (scanner exit $code)"
+            node cloud/scan-summary.mjs "$RUNNER_TEMP/borrow-snapshot-report.json" "$dir"
+            exit "$code"
+          fi

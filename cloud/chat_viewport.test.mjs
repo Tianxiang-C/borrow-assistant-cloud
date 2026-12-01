@@ -1,0 +1,31 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import vm from "node:vm";
+import {page,script} from "./manager_ui.mjs";
+test("chat history and pending drafts scroll independently of the composer",()=>{
+ assert.match(page,/V2\.7\.1/);
+ const start=page.indexOf('id="chatScroll"');
+ const pending=page.indexOf('id="pendingChat"');
+ const jump=page.indexOf('id="chatJump"');
+ const composer=page.indexOf('id="ask"');
+ assert.ok(start>=0&&start<pending&&pending<jump&&jump<composer);
+ assert.match(page,/\.chat-scroll\{[^}]*overflow-y:auto/);
+ assert.match(page,/body\.chat-layout main\{[^}]*height:var\(--chat-height,100dvh\)/);
+ assert.match(page,/body\.chat-layout \.composer\{[^}]*margin-top:/);
+ for(const id of ["chatScroll","conversation","pendingChat","chatJump","copyPrompt","importText","ask","message"])assert.equal(page.split('id="'+id+'"').length-1,1,id);
+ assert.doesNotThrow(()=>new vm.Script(script));
+ assert.doesNotMatch(script,/\$\("message"\)\.scrollIntoView/);
+ assert.match(script,/document\.body\.classList\.toggle\("chat-layout",tab==="chat"\)/);
+});
+test("jump button follows scroll position and jumps only on demand",()=>{
+ const start=script.indexOf("let chatPinned=true;");
+ const end=script.indexOf('function fitChatViewport()',start);
+ assert.ok(start>=0&&end>start);
+ const listeners={};
+ const scroll={scrollHeight:1800,clientHeight:400,scrollTop:1400,addEventListener(type,fn){listeners[type]=fn;}};
+ const jump={hidden:true,addEventListener(type,fn){listeners[type]=fn;}};
+ vm.runInNewContext(script.slice(start,end),{$:id=>id==="chatScroll"?scroll:jump,requestAnimationFrame:fn=>fn()});
+ listeners.scroll();assert.equal(jump.hidden,true);
+ scroll.scrollTop=300;listeners.scroll();assert.equal(jump.hidden,false);assert.equal(scroll.scrollTop,300);
+ listeners.click();assert.equal(scroll.scrollTop,1800);assert.equal(jump.hidden,true);
+});

@@ -1,2 +1,14 @@
-# borrow-assistant-cloud
-AI-powered personal library loan manager
+# 借阅智能管家
+
+个人自托管的图书借阅记录、还书和续借提醒、AI 对话及截图识别工具。面向单一授权用户。现有图书馆链接及默认借期针对湖北工程学院；不会代为办理实际借还书。
+
+- Cloudflare Workers + D1，GitHub OAuth 单用户登录
+- 微信和邮件提醒，AI 识别需经确认
+- 数据、部署参数、运行时密钥属于部署者，不属于仓库
+- 只保存截图的结构化识别结果，不保存原始截图；配置的 AI 服务会接收用于当前任务的数据
+
+## 测试
+使用 Node.js 22：`node --test cloud/*.test.mjs`。离线测试使用虚构配置和数据，不需要真实凭据。
+
+## 部署
+阅读 [部署安全说明](docs/DEPLOYMENT.md)。生成的生产配置不应进入 Git。部署前须完成安全检查、隔离测试及备份；勿将生产凭据或数据写入仓库。
