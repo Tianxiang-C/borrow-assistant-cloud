@@ -51,3 +51,6 @@ jobs:
             node cloud/scan-summary.mjs "$RUNNER_TEMP/borrow-snapshot-report.json" "$dir"
             exit "$code"
           fi
+      - name: Isolated Worker and D1 integration
+        timeout-minutes: 6
+        run: bash cloud/integration/run-local.sh
