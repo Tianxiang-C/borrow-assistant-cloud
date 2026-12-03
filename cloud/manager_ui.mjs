@@ -43,14 +43,14 @@ body.chat-layout .chat-foot{font-size:11px;margin-top:5px}
  body.chat-layout .composer textarea{min-height:44px;max-height:90px}
  body.chat-layout .attachment img{height:42px;width:42px}
 }
-</style><script src="/app.js" defer></script></head><body><main><header><div><h1>湖工借阅 · 智能管家</h1><small>V2.8 · 云端智能借阅</small></div><button id="logout" hidden>锁定</button></header>
+</style><script src="/app.js" defer></script></head><body><main><header><div><h1>湖工借阅 · 智能管家</h1><small>V2.8.1 · 云端智能借阅</small></div><button id="logout" hidden>锁定</button></header>
 <section class="card" id="login"><h2>登录个人借阅管家</h2><p id="loginStatus" class="muted">正在检查登录状态…</p><a id="githubLogin" class="github-login" href="/auth/github/start" hidden>使用 GitHub 登录</a><details id="backupLogin"><summary>备用管理密钥登录</summary><p class="muted">使用原 ADMIN_TOKEN。密钥仅留在当前页面内存。</p><form id="unlock" class="row"><input class="grow" id="token" type="password" autocomplete="off" required placeholder="管理密钥"><button class="primary">解锁</button></form></details></section>
 <div id="notice" role="status"></div>
 <div id="workspace" hidden>
 <nav class="tabs" aria-label="主要功能"><button type="button" data-tab="chat" aria-selected="true">智能对话</button><button type="button" data-tab="loans" aria-selected="false">我的借阅</button><button type="button" data-tab="wishlist" aria-selected="false">收藏书单</button><button type="button" data-tab="prefs" aria-selected="false">设置</button></nav>
 <section class="card chat-panel" id="tab-chat"><div class="chat-head"><h2>智能借阅管家</h2><button id="clear" type="button" class="quiet">新对话</button></div><div class="chat-list"><select id="chatSelect" aria-label="历史对话"><option value="">新对话</option></select><button type="button" id="chatRefresh" title="刷新云端历史">刷新</button><button type="button" id="chatDelete" class="danger" disabled>删除</button></div><p id="modelStatus" class="muted"></p><div class="chat-viewport"><div id="chatScroll" class="chat-scroll" role="region" aria-label="对话消息，可滚动查看历史" tabindex="0"><details class="manual-import"><summary>用 ChatGPT Plus 手动导入</summary><p class="muted">复制提示词到 ChatGPT，必要时上传脱敏截图，再将返回 JSON 粘贴到下方。提示词包含在借书名和日期；不是直接调用订阅 API。</p><button type="button" id="copyPrompt">复制借阅识别提示词</button><label class="field">提示词<textarea id="prompt" readonly rows="3"></textarea></label><label class="field">粘贴 JSON<textarea id="importText" rows="4" placeholder=\'{"message":"识别结果","actions":[]}\'></textarea></label><button id="importBtn" type="button">预览识别结果</button></details><div id="emptyChat" class="chat-empty"><h2>今天有什么借阅动态？</h2><div>告诉我借书、还书或续借情况，也可以粘贴截图。</div></div><div id="conversation" class="chat-stream" aria-live="polite"></div><div id="pendingChat" hidden aria-live="polite"></div></div><button id="chatJump" class="chat-jump" type="button" hidden>↓ 回到最新消息</button></div><form id="ask" class="composer"><div id="attachment" class="attachment" hidden><img id="imagePreview" alt="待发送图片"><small id="pasteHint"></small><button type="button" id="clearImage" class="round" aria-label="移除图片" title="移除图片">×</button></div><textarea id="message" rows="2" aria-label="对话输入" placeholder="输入消息，或直接粘贴截图……"></textarea><div class="composer-tools"><input id="image" type="file" accept="image/png,image/jpeg,image/webp" hidden><button id="addImage" type="button" class="round" title="添加图片" aria-label="添加图片">+</button><select id="provider" aria-label="AI 服务"></select><span class="grow"></span><button id="askBtn" class="round primary" type="submit" aria-label="发送" title="发送">↑</button></div></form><div class="chat-foot">支持粘贴、拖拽和附件上传。文字对话与截图中的结构化图书识别结果保存到云端，原始截图不保存；可在其他近期对话中检索。删除对话同时移除该对话的识别记忆；借阅变更需确认。</div></section>
 <section class="card" id="tab-loans" hidden><div class="row"><h2 class="grow">我的借阅</h2><button id="reload">刷新</button><button id="manual" class="primary">手动新增</button></div><div id="summary" class="muted"></div><div id="books"></div><details><summary>已归还记录</summary><div id="history"></div></details><details class="subsection"><summary>借阅操作记录与撤销</summary><p class="muted">仅记录 V2.3 起的网页确认操作。撤销不会撤回已发送的提醒，也不会在图书馆办理实际归还或续借。</p><button type="button" id="auditReload">刷新操作记录</button><div id="auditList"></div></details></section>
-<section class="card" id="tab-wishlist" hidden><div class="row"><h2 class="grow">我的收藏</h2><button type="button" id="wishlistReload">刷新</button><button type="button" id="wishlistAdd" class="primary">新增收藏</button></div><p class="muted">记录想借的书及馆藏位置。收藏不会自动借书，也不会触发提醒。</p><div class="row"><input class="grow" type="search" id="wishlistSearch" aria-label="搜索收藏" placeholder="搜索书名、作者、索书号…"><select id="wishlistFloor" aria-label="筛选楼层"><option value="">全部楼层</option></select></div><p class="muted" id="wishlistSummary" aria-live="polite"></p><div id="wishlistEditor"></div><div id="wishlistItems"></div></section>
+<section class="card" id="tab-wishlist" hidden><div class="row"><h2 class="grow">我的收藏</h2><button type="button" id="wishlistReload">刷新</button><button type="button" id="wishlistAdd" class="primary">新增收藏</button></div><p class="muted">记录想借的书及馆藏位置。收藏不会自动借书，也不会触发提醒。</p><div class="row"><input class="grow" type="search" id="wishlistSearch" aria-label="搜索收藏" placeholder="搜索书名、作者、索书号…"><select id="wishlistFloor" aria-label="筛选楼层"><option value="">全部楼层</option></select></div><p class="muted" id="wishlistSummary" aria-live="polite"></p><details id="wishlistImport"><summary>AI 识别收藏（截图或文字）</summary><p class="muted">支持粘贴截图、上传图片或直接输入书目信息。原始图片不保存到本应用，识别时会发送给选定的 AI 服务。请先遮挡无关个人信息。</p><textarea id="wishlistText" rows="2" placeholder="例如：收藏《心理学导论》，五楼东" aria-label="收藏识别文字"></textarea><div class="row"><input type="file" id="wishlistImage" accept="image/png,image/jpeg,image/webp" hidden><button type="button" id="wishlistImagePick">添加截图</button><button type="button" id="wishlistImageClear" hidden>移除截图</button><select id="wishlistProvider" aria-label="收藏识别模型"></select><button type="button" class="primary" id="wishlistRecognize">识别预览</button></div><p class="muted" id="wishlistImageInfo"></p><div id="wishlistReview"></div></details><div id="wishlistEditor"></div><div id="wishlistItems"></div></section>
 <section class="card" id="tab-prefs" hidden><h2>提醒设置</h2><button type="button" id="logoutAll" hidden>退出所有设备</button><form id="settings"><label class="field"><span><input id="enabled" type="checkbox"> 云端提醒总开关</span></label><label class="field"><span><input id="daily_enabled" type="checkbox"> 微信借阅汇总</span></label><label class="field"><span>提醒时间（北京时间）</span><select id="reminder_time"></select></label><label class="field"><span>微信汇总频率</span><select id="digest_frequency"><option value="daily">每天（有在借图书时）</option><option value="weekly">每周</option><option value="urgent">临近应还或续借时</option></select></label><label class="field" id="weekdayField"><span>每周哪天</span><select id="digest_weekday"><option value="1">星期一</option><option value="2">星期二</option><option value="3">星期三</option><option value="4">星期四</option><option value="5">星期五</option><option value="6">星期六</option><option value="7">星期日</option></select></label><label class="field"><span><input id="milestones_enabled" type="checkbox"> 微信还书与续借节点</span></label><label class="field"><span><input id="email_enabled" type="checkbox"> 云端邮件节点提醒</span></label><button type="submit">保存提醒设置</button></form><p class="muted">微信汇总频率不影响独立的关键日期提醒。两个渠道从设定时间起尝试发送，失败时可在22:00前重试；调度不是秒级准时。定时提醒不调用 AI。</p><p id="channelStatus" class="muted"></p><div class="row"><button type="button" id="testWechat">测试微信</button><button type="button" id="testEmail">测试邮件</button></div><details class="subsection"><summary>通知记录</summary><p class="muted">服务商接收不等于已收到；仅显示最近100条已有队列记录。</p><button type="button" id="notificationReload">刷新通知记录</button><div id="notificationList"></div></details><p class="muted">也可以在对话中说“提醒时间改成早上8点半”或“微信汇总改为每周一”。</p><a href="https://findhbeu.libsp.com/#/personalCenter" target="_blank" rel="noopener noreferrer">打开图书馆办理实际归还或续借</a><details class="subsection"><summary>AI 模型设置</summary><p class="muted">留空 API Key 保留当前密钥。新增密钥在云端加密保存，不会回显。恢复原配置将删除网页覆盖值，使用 Cloudflare 原有配置。连接测试可能产生少量 API 用量，不发送借阅数据。</p><div id="aiSettings"></div></details></section>
 <section id="drafts" aria-label="待确认借阅操作"></section></div></main></body></html>`;
 export const script = String.raw`
@@ -149,7 +149,7 @@ function showTab(tab){
   if(tab==="chat")scrollLatest();
   document.querySelectorAll("[data-tab]").forEach(el=>el.setAttribute("aria-selected",String(el.dataset.tab===tab)));
   if(tab==="loans")loadAudit().catch(e=>notice(errorText(e),true));
-  if(tab==="wishlist")loadWishlist().catch(e=>notice(errorText(e),true));
+  if(tab==="wishlist"){syncWishlistProviders();loadWishlist().catch(e=>notice(errorText(e),true));}
   if(tab==="prefs")loadAI().catch(e=>notice(errorText(e),true));
 }
 document.querySelectorAll("[data-tab]").forEach(el=>el.addEventListener("click",()=>showTab(el.dataset.tab)));
@@ -216,6 +216,67 @@ function editWishlist(book={}){
  form.addEventListener("submit",async ev=>{ev.preventDefault();if(save.disabled)return;save.disabled=true;const input={id,revision:book.revision,confirm:true};for(const [k,el] of Object.entries(values))input[k]=el.value;try{await api("/api/v2/wishlist","POST",input);root.replaceChildren();notice("收藏已保存。");try{await loadWishlist();}catch(e){notice("收藏已保存，但刷新失败："+wishlistError(e),true);}}catch(e){notice(wishlistError(e),true);save.disabled=false;}});
  root.replaceChildren(form);form.scrollIntoView({behavior:"smooth"});
 }
+let wishlistFile=null,wishlistImportBusy=false;
+function syncWishlistProviders(){
+ const sel=$("wishlistProvider"),old=sel.value;sel.replaceChildren();
+ for(const opt of $("provider").options)sel.append(opt.cloneNode(true));
+ if([...sel.options].some(x=>x.value===old&&!x.disabled))sel.value=old;else sel.value=$("provider").value;
+}
+function setWishlistFile(file=null){
+ if(wishlistImportBusy)return;
+ if(file&&(!["image/png","image/jpeg","image/webp"].includes(file.type)||file.size>12000000)){notice("请选择不超过12 MB的 PNG、JPEG 或 WebP 图片。",true);return;}
+ wishlistFile=file;$("wishlistImage").value="";$("wishlistImageClear").hidden=!file;$("wishlistImageInfo").textContent=file?"待识别截图 · "+Math.round(file.size/1024)+" KB":"";
+}
+$("wishlistImagePick").addEventListener("click",()=>{if(!wishlistImportBusy)$("wishlistImage").click();});
+$("wishlistImage").addEventListener("change",()=>{if($("wishlistImage").files[0])setWishlistFile($("wishlistImage").files[0]);});
+$("wishlistImageClear").addEventListener("click",()=>setWishlistFile());
+document.addEventListener("paste",ev=>{
+ if($("workspace").hidden||$("tab-wishlist").hidden||wishlistImportBusy)return;
+ const file=Array.from(ev.clipboardData?.items||[]).find(x=>x.kind==="file"&&["image/png","image/jpeg","image/webp"].includes(x.type))?.getAsFile();
+ if(file){ev.preventDefault();$("wishlistImport").open=true;setWishlistFile(file);}
+});
+function wishlistReview(result){
+ const root=$("wishlistReview");root.replaceChildren();
+ const rows=[];
+ root.append(node("p","识别到 "+result.items.length+" 条候选"+(result.omitted?"，另有 "+result.omitted+" 条缺少有效书名或无法解析":"")+"。请核对后勾选保存；疑似重复默认不勾选。","muted"));
+ if(!result.items.length)return;
+ const form=node("form");
+ for(const book of result.items){
+  const card=node("div",undefined,"draft"),lab=node("label",undefined,"row"),check=node("input");check.type="checkbox";check.checked=!book.possible_duplicate;lab.append(check,node("strong",book.title));card.append(lab);
+  const status=node("p",book.possible_duplicate?"疑似重复收藏，请核对后决定是否勾选。":"","muted");card.append(status);
+  if(book.warnings?.length)card.append(node("p","有字段格式不明确，已留空，请核对。","muted"));
+  const meta=node("div",undefined,"muted");card.append(meta);const details=node("details"),summary=node("summary","核对 / 编辑书目信息");details.append(summary);const values={};
+  const updateMeta=()=>{meta.textContent=wishlistFields.filter(([k])=>k!=="title"&&values[k]?.value).map(([k,label])=>label.split("（")[0]+"："+values[k].value).join(" · ")||"其余书目信息未识别。";};
+  for(const [k,label,max] of wishlistFields){const field=node("label",undefined,"field"),el=node(k==="note"?"textarea":"input");el.maxLength=max;el.value=book[k]||"";field.append(node("span",label),el);details.append(field);values[k]=el;el.addEventListener("input",()=>{if(k==="title")lab.lastChild.textContent=el.value||"未填写书名";updateMeta();});}
+  updateMeta();card.append(details);form.append(card);rows.push({id:crypto.randomUUID(),check,values,status,card});
+ }
+ const save=node("button","确认收藏所选图书","primary");save.type="submit";form.append(save,btn("放弃预览",()=>{if(!wishlistImportBusy)root.replaceChildren();}));
+ form.addEventListener("submit",async ev=>{
+  ev.preventDefault();if(wishlistImportBusy)return;
+  const selected=rows.filter(x=>x.check.checked&&!x.card.hidden);if(!selected.length){notice("请勾选要收藏的图书。",true);return;}
+  const items=selected.map(x=>({id:x.id,...Object.fromEntries(Object.entries(x.values).map(([k,v])=>[k,v.value]))}));
+  if(items.some(x=>!x.title.trim())){notice("所选图书必须填写书名。",true);return;}
+  wishlistImportBusy=true;save.disabled=true;$("wishlistRecognize").disabled=true;
+  try{
+   const res=await api("/api/v2/wishlist/batch","POST",{confirm:true,items});let saved=0,duplicates=0;
+   for(const item of res.items){const row=rows.find(x=>x.id===item.id);if(!row)continue;if(item.status==="saved"){saved++;row.card.hidden=true;row.check.checked=false;}else{duplicates++;row.check.checked=false;row.status.textContent="与已有收藏重复，未保存；可核对后编辑。";}}
+   notice("已收藏 "+saved+" 本"+(duplicates?"，跳过重复 "+duplicates+" 本":"")+"。");
+   if(rows.every(x=>x.card.hidden))root.replaceChildren();
+   try{await loadWishlist();}catch(e){notice("保存已完成，但刷新失败："+wishlistError(e),true);}
+  }catch(e){notice(wishlistError(e),true);}finally{wishlistImportBusy=false;save.disabled=false;$("wishlistRecognize").disabled=false;}
+ });
+ root.append(form);
+}
+$("wishlistRecognize").addEventListener("click",async()=>{
+ if(wishlistImportBusy)return;
+ const text=$("wishlistText").value.trim(),provider=$("wishlistProvider").value;
+ if(!text&&!wishlistFile){notice("请先输入书目信息或添加截图。",true);return;}
+ if(!provider){notice("请先配置 AI 服务。",true);return;}
+ if($("wishlistReview").children.length&&!confirm("替换尚未保存的识别预览？"))return;
+ wishlistImportBusy=true;$("wishlistRecognize").disabled=true;
+ try{const image=await picture(wishlistFile);const result=await api("/api/v2/wishlist/preview","POST",{text,provider,image});wishlistReview(result);notice("识别完成，请核对并确认收藏。");}
+ catch(e){notice(wishlistError(e),true);}finally{wishlistImportBusy=false;$("wishlistRecognize").disabled=false;}
+});
 $("wishlistAdd").addEventListener("click",()=>editWishlist());
 $("wishlistReload").addEventListener("click",()=>loadWishlist().catch(e=>notice(wishlistError(e),true)));
 $("wishlistSearch").addEventListener("input",renderWishlist);
