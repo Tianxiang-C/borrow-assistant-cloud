@@ -28,7 +28,7 @@ export async function revokeAllSessions(db){
 // One atomic conditional UPSERT per request; bounded table (one row per fixed scope).
 export function rateScope(path,method){
  if(method!=="POST")return null;
- if(["/api/v2/interpret","/api/v2/ai-test","/api/v2/ai-models"].includes(path))return "ai";
+ if(["/api/v2/interpret","/api/v2/wishlist/preview","/api/v2/ai-test","/api/v2/ai-models"].includes(path))return "ai";
  if(["/api/wechat-test","/api/mail-test"].includes(path))return "notification";
  return null;
 }
