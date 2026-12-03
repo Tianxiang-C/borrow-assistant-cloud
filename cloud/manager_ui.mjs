@@ -1,6 +1,7 @@
 // Static UI contains no personal data or keys. The admin token stays in memory.
 export const page = `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>湖工借阅 · 智能管家</title><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png"><link rel="apple-touch-icon" href="/icon-192.png"><meta name="theme-color" content="#176b62"><meta name="apple-mobile-web-app-capable" content="yes"><style>
 :root{color-scheme:light dark;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--bg:#f5f7fa;--card:#fff;--ink:#18252b;--muted:#65757b;--line:#dce4e7;--accent:#176b62}
+@media(max-width:520px){nav.tabs button{padding:9px 3px;font-size:13px;white-space:nowrap}#wishlistItems .book{overflow-wrap:anywhere}#wishlistEditor input,#wishlistEditor textarea{width:100%}}
 @media(prefers-color-scheme:dark){:root{--bg:#17201f;--card:#202d2c;--ink:#eff7f4;--muted:#a6bbb5;--line:#3b4b47;--accent:#22877b}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}main{max-width:960px;margin:auto;padding:24px 16px 60px}header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}h1{font-size:24px;margin:0}h2{font-size:17px;margin:0 0 12px}small,.muted{color:var(--muted)}.card{background:var(--card);border:1px solid var(--line);padding:18px;border-radius:15px;margin-bottom:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{min-width:0}.grow{flex:1}input,textarea,select,button{font:inherit;color:inherit}input,textarea,select{padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);min-width:0}textarea{width:100%;resize:vertical}button{cursor:pointer;border:1px solid var(--line);background:var(--card);padding:9px 13px;border-radius:9px}button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.field{display:flex;flex-direction:column;gap:4px;margin:8px 0}.book,.draft{border:1px solid var(--line);padding:12px;border-radius:10px;margin:8px 0}.message{padding:12px;border-radius:10px;margin:8px 0;background:var(--bg);white-space:pre-wrap;overflow-wrap:anywhere}.user{border-left:3px solid var(--accent)}.assistant{border-left:3px solid var(--muted)}#notice{white-space:pre-wrap;color:var(--muted);min-height:24px}#notice.error{color:#ba5545}details{margin-top:12px}a{color:var(--accent)}[hidden]{display:none!important}@media(max-width:520px){main{padding:16px 12px}h1{font-size:21px}.card{padding:14px}input,textarea,select{font-size:16px}.row .grow{min-width:100px}}
 nav.tabs{display:flex;gap:6px;margin:0 0 14px;border-bottom:1px solid var(--line);padding-bottom:8px}nav.tabs button{flex:1;border:0;background:transparent;color:var(--muted)}nav.tabs button[aria-selected="true"]{background:var(--card);color:var(--accent);font-weight:600;border:1px solid var(--line)}.github-login{display:inline-block;background:#24292f;color:#fff;text-decoration:none;padding:12px 18px;border-radius:9px;font-weight:600}.github-login:hover{background:#3a424b}#pasteHint{margin-top:4px}#drafts:empty{display:none}#drafts:not(:empty){margin-top:14px}
@@ -42,13 +43,14 @@ body.chat-layout .chat-foot{font-size:11px;margin-top:5px}
  body.chat-layout .composer textarea{min-height:44px;max-height:90px}
  body.chat-layout .attachment img{height:42px;width:42px}
 }
-</style><script src="/app.js" defer></script></head><body><main><header><div><h1>湖工借阅 · 智能管家</h1><small>V2.7.1 · 云端智能借阅 · 移动安装优化</small></div><button id="logout" hidden>锁定</button></header>
+</style><script src="/app.js" defer></script></head><body><main><header><div><h1>湖工借阅 · 智能管家</h1><small>V2.8 · 云端智能借阅</small></div><button id="logout" hidden>锁定</button></header>
 <section class="card" id="login"><h2>登录个人借阅管家</h2><p id="loginStatus" class="muted">正在检查登录状态…</p><a id="githubLogin" class="github-login" href="/auth/github/start" hidden>使用 GitHub 登录</a><details id="backupLogin"><summary>备用管理密钥登录</summary><p class="muted">使用原 ADMIN_TOKEN。密钥仅留在当前页面内存。</p><form id="unlock" class="row"><input class="grow" id="token" type="password" autocomplete="off" required placeholder="管理密钥"><button class="primary">解锁</button></form></details></section>
 <div id="notice" role="status"></div>
 <div id="workspace" hidden>
-<nav class="tabs" aria-label="主要功能"><button type="button" data-tab="chat" aria-selected="true">智能对话</button><button type="button" data-tab="loans" aria-selected="false">我的借阅</button><button type="button" data-tab="prefs" aria-selected="false">设置</button></nav>
+<nav class="tabs" aria-label="主要功能"><button type="button" data-tab="chat" aria-selected="true">智能对话</button><button type="button" data-tab="loans" aria-selected="false">我的借阅</button><button type="button" data-tab="wishlist" aria-selected="false">收藏书单</button><button type="button" data-tab="prefs" aria-selected="false">设置</button></nav>
 <section class="card chat-panel" id="tab-chat"><div class="chat-head"><h2>智能借阅管家</h2><button id="clear" type="button" class="quiet">新对话</button></div><div class="chat-list"><select id="chatSelect" aria-label="历史对话"><option value="">新对话</option></select><button type="button" id="chatRefresh" title="刷新云端历史">刷新</button><button type="button" id="chatDelete" class="danger" disabled>删除</button></div><p id="modelStatus" class="muted"></p><div class="chat-viewport"><div id="chatScroll" class="chat-scroll" role="region" aria-label="对话消息，可滚动查看历史" tabindex="0"><details class="manual-import"><summary>用 ChatGPT Plus 手动导入</summary><p class="muted">复制提示词到 ChatGPT，必要时上传脱敏截图，再将返回 JSON 粘贴到下方。提示词包含在借书名和日期；不是直接调用订阅 API。</p><button type="button" id="copyPrompt">复制借阅识别提示词</button><label class="field">提示词<textarea id="prompt" readonly rows="3"></textarea></label><label class="field">粘贴 JSON<textarea id="importText" rows="4" placeholder=\'{"message":"识别结果","actions":[]}\'></textarea></label><button id="importBtn" type="button">预览识别结果</button></details><div id="emptyChat" class="chat-empty"><h2>今天有什么借阅动态？</h2><div>告诉我借书、还书或续借情况，也可以粘贴截图。</div></div><div id="conversation" class="chat-stream" aria-live="polite"></div><div id="pendingChat" hidden aria-live="polite"></div></div><button id="chatJump" class="chat-jump" type="button" hidden>↓ 回到最新消息</button></div><form id="ask" class="composer"><div id="attachment" class="attachment" hidden><img id="imagePreview" alt="待发送图片"><small id="pasteHint"></small><button type="button" id="clearImage" class="round" aria-label="移除图片" title="移除图片">×</button></div><textarea id="message" rows="2" aria-label="对话输入" placeholder="输入消息，或直接粘贴截图……"></textarea><div class="composer-tools"><input id="image" type="file" accept="image/png,image/jpeg,image/webp" hidden><button id="addImage" type="button" class="round" title="添加图片" aria-label="添加图片">+</button><select id="provider" aria-label="AI 服务"></select><span class="grow"></span><button id="askBtn" class="round primary" type="submit" aria-label="发送" title="发送">↑</button></div></form><div class="chat-foot">支持粘贴、拖拽和附件上传。文字对话与截图中的结构化图书识别结果保存到云端，原始截图不保存；可在其他近期对话中检索。删除对话同时移除该对话的识别记忆；借阅变更需确认。</div></section>
 <section class="card" id="tab-loans" hidden><div class="row"><h2 class="grow">我的借阅</h2><button id="reload">刷新</button><button id="manual" class="primary">手动新增</button></div><div id="summary" class="muted"></div><div id="books"></div><details><summary>已归还记录</summary><div id="history"></div></details><details class="subsection"><summary>借阅操作记录与撤销</summary><p class="muted">仅记录 V2.3 起的网页确认操作。撤销不会撤回已发送的提醒，也不会在图书馆办理实际归还或续借。</p><button type="button" id="auditReload">刷新操作记录</button><div id="auditList"></div></details></section>
+<section class="card" id="tab-wishlist" hidden><div class="row"><h2 class="grow">我的收藏</h2><button type="button" id="wishlistReload">刷新</button><button type="button" id="wishlistAdd" class="primary">新增收藏</button></div><p class="muted">记录想借的书及馆藏位置。收藏不会自动借书，也不会触发提醒。</p><div class="row"><input class="grow" type="search" id="wishlistSearch" aria-label="搜索收藏" placeholder="搜索书名、作者、索书号…"><select id="wishlistFloor" aria-label="筛选楼层"><option value="">全部楼层</option></select></div><p class="muted" id="wishlistSummary" aria-live="polite"></p><div id="wishlistEditor"></div><div id="wishlistItems"></div></section>
 <section class="card" id="tab-prefs" hidden><h2>提醒设置</h2><button type="button" id="logoutAll" hidden>退出所有设备</button><form id="settings"><label class="field"><span><input id="enabled" type="checkbox"> 云端提醒总开关</span></label><label class="field"><span><input id="daily_enabled" type="checkbox"> 微信借阅汇总</span></label><label class="field"><span>提醒时间（北京时间）</span><select id="reminder_time"></select></label><label class="field"><span>微信汇总频率</span><select id="digest_frequency"><option value="daily">每天（有在借图书时）</option><option value="weekly">每周</option><option value="urgent">临近应还或续借时</option></select></label><label class="field" id="weekdayField"><span>每周哪天</span><select id="digest_weekday"><option value="1">星期一</option><option value="2">星期二</option><option value="3">星期三</option><option value="4">星期四</option><option value="5">星期五</option><option value="6">星期六</option><option value="7">星期日</option></select></label><label class="field"><span><input id="milestones_enabled" type="checkbox"> 微信还书与续借节点</span></label><label class="field"><span><input id="email_enabled" type="checkbox"> 云端邮件节点提醒</span></label><button type="submit">保存提醒设置</button></form><p class="muted">微信汇总频率不影响独立的关键日期提醒。两个渠道从设定时间起尝试发送，失败时可在22:00前重试；调度不是秒级准时。定时提醒不调用 AI。</p><p id="channelStatus" class="muted"></p><div class="row"><button type="button" id="testWechat">测试微信</button><button type="button" id="testEmail">测试邮件</button></div><details class="subsection"><summary>通知记录</summary><p class="muted">服务商接收不等于已收到；仅显示最近100条已有队列记录。</p><button type="button" id="notificationReload">刷新通知记录</button><div id="notificationList"></div></details><p class="muted">也可以在对话中说“提醒时间改成早上8点半”或“微信汇总改为每周一”。</p><a href="https://findhbeu.libsp.com/#/personalCenter" target="_blank" rel="noopener noreferrer">打开图书馆办理实际归还或续借</a><details class="subsection"><summary>AI 模型设置</summary><p class="muted">留空 API Key 保留当前密钥。新增密钥在云端加密保存，不会回显。恢复原配置将删除网页覆盖值，使用 Cloudflare 原有配置。连接测试可能产生少量 API 用量，不发送借阅数据。</p><div id="aiSettings"></div></details></section>
 <section id="drafts" aria-label="待确认借阅操作"></section></div></main></body></html>`;
 export const script = String.raw`
@@ -141,12 +143,13 @@ window.visualViewport?.addEventListener("resize",fitChatViewport,{passive:true})
 fitChatViewport();
 if(typeof ResizeObserver==="function")new ResizeObserver(()=>{if(chatPinned)scrollLatest();else updateChatJump();}).observe($("chatScroll"));
 function showTab(tab){
-  if(!["chat","loans","prefs"].includes(tab))return;
+  if(!["chat","loans","wishlist","prefs"].includes(tab))return;
   document.body.classList.toggle("chat-layout",tab==="chat");
-  for(const name of ["chat","loans","prefs"])$("tab-"+name).hidden=name!==tab;
+  for(const name of ["chat","loans","wishlist","prefs"])$("tab-"+name).hidden=name!==tab;
   if(tab==="chat")scrollLatest();
   document.querySelectorAll("[data-tab]").forEach(el=>el.setAttribute("aria-selected",String(el.dataset.tab===tab)));
   if(tab==="loans")loadAudit().catch(e=>notice(errorText(e),true));
+  if(tab==="wishlist")loadWishlist().catch(e=>notice(errorText(e),true));
   if(tab==="prefs")loadAI().catch(e=>notice(errorText(e),true));
 }
 document.querySelectorAll("[data-tab]").forEach(el=>el.addEventListener("click",()=>showTab(el.dataset.tab)));
@@ -173,6 +176,50 @@ async function api(path,method="GET",data){
   if(!r.ok)throw Error((({unauthorized:"密钥错误或会话已锁定","security-rate-limit":"本系统请求频率已达到上限，请稍后再试。","security-rate-unavailable":"安全限流暂不可用，请稍后再试。","session-store-unavailable":"会话撤销暂不可用，请重试。","ai-rekey-unreadable":"旧密钥无法解密，未完成迁移，请核对原签名密钥。","ai-not-configured":"尚未配置该 AI 服务","ai-provider-failed":"AI 服务暂不可用，请检查模型配置","ai-key-invalid":"AI 服务拒绝了 API Key，请核对密钥是否有效。","ai-region-unavailable":"AI 服务不支持当前服务器请求所在地区或项目区域。","ai-quota":"AI 服务额度不足或达到频率限制（429），请检查用量及额度。","ai-billing":"AI 服务计费或余额异常（402）。","ai-permission":"AI 服务拒绝访问（403），请检查项目、密钥权限及模型可用性。","ai-model-unavailable":"AI 服务找不到模型或模型不可用（404），请核对模型名称。","ai-request-invalid":"AI 服务拒绝请求格式或配置（400/422）。","ai-timeout":"AI 请求超时，请稍后重试。","ai-network":"云端无法连接 AI 服务，请稍后重试。","ai-service-unavailable":"AI 服务端暂时异常（5xx），请稍后重试。","ai-redirect":"AI 服务返回异常重定向，已安全阻止。","ai-blocked":"AI 服务拦截了本次内容，请检查输入。","ai-output-limit":"AI 输出达到长度限制，请缩短输入重试。","invalid-ai-response":"AI 返回了无法解析的结果，请重试。","image-provider-required":"请选择支持图片的模型","duplicate-or-already-applied":"图书身份重复、无法区分，或该操作已执行","record-changed":"记录已变化，请刷新后重新确认","invalid-date-order":"日期顺序不正确","invalid-date":"请填写有效日期","invalid-renewal":"新应还日必须晚于旧日期且仍可续借","mail-not-ready":"云端邮件通道尚未配置","invalid-settings":"提醒设置不正确","push-not-configured":"微信通道尚未配置","test-already-sent-or-cooling-down":"今天已完成测试，或正在等待重试冷却","push-provider-not-confirmed":"微信服务商未确认接收","mail-provider-not-confirmed":"邮件服务商未确认接收","manager-failed":"管理接口异常，请稍后刷新重试","chat-changed":"对话已在其他设备更新，请刷新历史后重试","chat-not-found":"该对话已删除，请新建对话","chat-limit":"最多保留100个对话，请删除不需要的历史","undo-unavailable":"记录已发生后续变更或已撤销，无法安全撤销","ai-encryption-unavailable":"密钥加密暂不可用","invalid-model":"请输入有效模型名称","invalid-api-key":"API Key 格式不正确","backup-not-configured":"请先填写并保存备用模型","invalid-ai-policy":"备用模型名称或容错配置不正确","choose-draft":"想登记哪几本？可以说「都登记吧」或指定其中一本。","batch-conflict":"记录可能已变化或存在重复，本次操作未能确认成功。请刷新后核对。","no-pending-draft":"没有待确认的借阅建议，请先提供借阅信息。","invalid-barcode":"图书条码格式不正确，请核对并更正。","history-date-required":"历史借阅需要明确借阅日期，以区分同一本书的多次借阅。"})[result.error]||result.error||"操作失败")+(Number.isInteger(result.upstream_status)?"（HTTP "+result.upstream_status+"）":""));
   return result;
 }
+let wishlist=[],wishlistSeq=0;
+const wishlistFields=[["title","书名",200],["author","作者",160],["isbn","ISBN",32],["call_number","索书号",100],["barcode","图书条码号",80],["location","馆藏位置",160],["floor","楼层（留空时尝试从馆藏位置识别）",16],["note","备注",1000]];
+const wishlistError=e=>({"wishlist-title-required":"请填写书名","wishlist-invalid-isbn":"请填写10位或13位ISBN，或留空","wishlist-invalid":"收藏信息格式不正确","wishlist-duplicate":"这本书已收藏，请检查条码或现有记录"})[e.message]||errorText(e);
+async function loadWishlist(){
+ const seq=++wishlistSeq;const data=await api("/api/v2/wishlist");
+ if(seq!==wishlistSeq)return;wishlist=data.items;
+ const sel=$("wishlistFloor"),value=sel.value;
+ sel.replaceChildren(new Option("全部楼层",""));
+ for(const floor of [...new Set(wishlist.map(x=>x.floor).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"zh-CN",{numeric:true})))sel.append(new Option(floor,floor));
+ if(wishlist.some(x=>!x.floor))sel.append(new Option("未登记楼层","__unknown__"));
+ if([...sel.options].some(o=>o.value===value))sel.value=value;
+ renderWishlist();
+}
+function renderWishlist(){
+ const q=$("wishlistSearch").value.trim().toLowerCase(),floor=$("wishlistFloor").value;
+ const rows=wishlist.filter(x=>(!floor||(floor==="__unknown__"?!x.floor:x.floor===floor))&&(!q||wishlistFields.some(([k])=>String(x[k]||"").toLowerCase().includes(q))));
+ $("wishlistSummary").textContent="共 "+wishlist.length+" 本 · 显示 "+rows.length+" 本";
+ const root=$("wishlistItems");root.replaceChildren();
+ if(!rows.length)root.append(node("p",wishlist.length?"没有符合条件的收藏":"暂无收藏，可先手动新增。","muted"));
+ for(const book of rows){
+  const card=node("article",undefined,"book");card.append(node("strong",book.title));
+  for(const [k,label] of [["author","作者"],["location","馆藏位置"],["floor","楼层"],["call_number","索书号"],["isbn","ISBN"],["barcode","条码"],["note","备注"]])if(book[k])card.append(node("div",label+"："+book[k],"muted"));
+  const matched=book.barcode&&active().some(x=>x.barcode===book.barcode);
+  if(matched)card.append(node("div","同条码图书已在借","muted"));
+  const row=node("div",undefined,"row");
+  const borrow=btn("登记借阅",()=>{showTab("loans");makeDraft({action:"add",title:book.title,author:book.author,barcode:book.barcode,loan_date:today});$("drafts").scrollIntoView({behavior:"smooth"});});
+  borrow.disabled=Boolean(matched);row.append(borrow,btn("编辑",()=>editWishlist(book)),btn("删除",async()=>{if(!confirm("删除这条收藏？不会删除任何借阅记录。"))return;try{await api("/api/v2/wishlist","DELETE",{id:book.id,revision:book.revision,confirm:true});await loadWishlist();notice("已删除收藏。");}catch(e){notice(wishlistError(e),true);}},"danger"));card.append(row);root.append(card);
+ }
+}
+function editWishlist(book={}){
+ const root=$("wishlistEditor");
+ if(root.children.length&&!confirm("放弃尚未保存的收藏编辑？"))return;
+ const form=node("form",undefined,"draft"),values={};form.append(node("strong",book.id?"编辑收藏":"新增收藏"));
+ for(const [k,label,max] of wishlistFields){
+  const lab=node("label",undefined,"field"),input=node(k==="note"?"textarea":"input");lab.append(node("span",label));input.maxLength=max;input.required=k==="title";input.value=book[k]||"";lab.append(input);form.append(lab);values[k]=input;
+ }
+ const id=book.id||crypto.randomUUID(),row=node("div",undefined,"row"),save=node("button","确认保存","primary");save.type="submit";row.append(save,btn("取消",()=>root.replaceChildren()));form.append(row);
+ form.addEventListener("submit",async ev=>{ev.preventDefault();if(save.disabled)return;save.disabled=true;const input={id,revision:book.revision,confirm:true};for(const [k,el] of Object.entries(values))input[k]=el.value;try{await api("/api/v2/wishlist","POST",input);root.replaceChildren();notice("收藏已保存。");try{await loadWishlist();}catch(e){notice("收藏已保存，但刷新失败："+wishlistError(e),true);}}catch(e){notice(wishlistError(e),true);save.disabled=false;}});
+ root.replaceChildren(form);form.scrollIntoView({behavior:"smooth"});
+}
+$("wishlistAdd").addEventListener("click",()=>editWishlist());
+$("wishlistReload").addEventListener("click",()=>loadWishlist().catch(e=>notice(wishlistError(e),true)));
+$("wishlistSearch").addEventListener("input",renderWishlist);
+$("wishlistFloor").addEventListener("change",renderWishlist);
 function active(){return loans.filter(x=>x.status==="active");}
 function render(){
   const a=active();$("summary").textContent="在借 "+a.length+" 本 · 北京时间 "+today;

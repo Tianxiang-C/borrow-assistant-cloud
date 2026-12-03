@@ -95,5 +95,5 @@ test("correction replaces prior draft; stale confirmation cannot mutate",async()
  }finally{raw.close();}
 });
 test("inline chat review and identity fields are present in browser script",()=>{
- assert.match(page,/V2\.7\.1/);assert.match(page,/id="pendingChat"/);assert.match(script,/都登记吧/);assert.match(script,/图书条码/);assert.doesNotThrow(()=>new vm.Script(script));
+ assert.match(page,/V2\.8/);assert.match(page,/id="pendingChat"/);assert.match(script,/都登记吧/);assert.match(script,/图书条码/);assert.doesNotThrow(()=>new vm.Script(script));
 });

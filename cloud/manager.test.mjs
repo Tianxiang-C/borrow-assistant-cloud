@@ -133,7 +133,7 @@ test("retired Mac sync cannot write or recreate records by default",async()=>{
   assert.equal(r.status,409);assert.equal((await r.json()).error,"legacy-sync-disabled");assert.equal(db.calls.length,0);
 });
 test("compact composer hides file field, supports paste/drop/preview and trusted confirmation feedback",()=>{
-  assert.match(page,/V2\.7\.1/);
+  assert.match(page,/V2\.8/);
   assert.match(page,/id="image" type="file"[^>]* hidden/);
   assert.match(page,/id="imagePreview"/);
   assert.match(script,/addEventListener\("drop"/);

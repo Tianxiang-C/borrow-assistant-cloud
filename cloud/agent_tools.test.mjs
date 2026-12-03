@@ -70,5 +70,5 @@ test("model-facing protocol strips real keys and prevents tool-stage proposals f
  assert.equal(answer.actions.length,0);assert.equal(answer.tool_calls.length,1);assert.equal(answer.observations.length,1);
 });
 test("V2.7 UI discloses structured memory and cross-chat reuse",()=>{
- assert.match(page,/V2\.7\.1/);assert.match(page,/原始截图不保存/);assert.match(page,/其他近期对话/);assert.doesNotThrow(()=>new vm.Script(script));
+ assert.match(page,/V2\.8/);assert.match(page,/原始截图不保存/);assert.match(page,/其他近期对话/);assert.doesNotThrow(()=>new vm.Script(script));
 });

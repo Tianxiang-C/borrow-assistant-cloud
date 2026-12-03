@@ -52,5 +52,5 @@ test("cross-provider permission defaults off and persists explicitly in additive
  }finally{raw.close();}
 });
 test("V2.4.1 UI exposes explicit paid-provider permission and parses",()=>{
- assert.match(page,/V2\.7\.1/);assert.match(script,/保存跨服务设置/);assert.match(script,/按量计费/);assert.doesNotThrow(()=>new vm.Script(script));
+ assert.match(page,/V2\.8/);assert.match(script,/保存跨服务设置/);assert.match(script,/按量计费/);assert.doesNotThrow(()=>new vm.Script(script));
 });

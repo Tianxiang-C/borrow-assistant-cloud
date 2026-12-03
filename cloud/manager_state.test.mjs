@@ -99,7 +99,7 @@ test("new endpoints are authenticated and responses do not expose keys",async()=
  }finally{raw.close();}
 });
 test("new browser controls exist and script parses",()=>{
- assert.match(page,/V2\.7\.1/);assert.match(page,/id="chatSelect"/);assert.match(page,/借阅操作记录与撤销/);assert.match(page,/AI 模型设置/);assert.doesNotThrow(()=>new vm.Script(script));
+ assert.match(page,/V2\.8/);assert.match(page,/id="chatSelect"/);assert.match(page,/借阅操作记录与撤销/);assert.match(page,/AI 模型设置/);assert.doesNotThrow(()=>new vm.Script(script));
 });
 
 test("legacy ciphertext migration is explicit, idempotent, and survives session root rotation",async()=>{

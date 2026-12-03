@@ -65,5 +65,5 @@ test("history screenshot does not silently create active loans without explicit 
  assert.equal(response.actions.length,1);assert.equal(response.actions[0].action,"history");assert.match(response.message,/没有明确在借状态/);
 });
 test("V2.6.1 displays history status distinctly",()=>{
- assert.match(page,/V2\.7\.1/);assert.match(script,/补录已归还历史/);assert.match(script,/实际归还/);assert.doesNotThrow(()=>new vm.Script(script));
+ assert.match(page,/V2\.8/);assert.match(script,/补录已归还历史/);assert.match(script,/实际归还/);assert.doesNotThrow(()=>new vm.Script(script));
 });

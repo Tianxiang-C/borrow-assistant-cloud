@@ -1,3 +1,4 @@
+import {listWishlist,saveWishlist,removeWishlist} from "./wishlist.mjs";
 import {agentTurn,readTools,presentTools,cleanToolCalls,cleanObservations} from "./agent_tools.mjs";
 import {reminderIntent,loadSettings,describeSettings,encodeSetting} from "./reminder_settings.mjs";
 import {mailConfigured} from "./email_reminder.mjs";
@@ -307,6 +308,9 @@ export async function commitDialogue(db,chat,intent,userText,now=new Date()){
 export async function managerApi(req,env,path,today,json) {
   try{
     const db=env.DB, method=req.method, id=new URL(req.url).searchParams.get("id");
+    if(path==="/api/v2/wishlist"&&method==="GET")return json({items:await listWishlist(db)});
+    if(path==="/api/v2/wishlist"&&method==="POST")return json(await saveWishlist(db,await boundedJson(req,8192)));
+    if(path==="/api/v2/wishlist"&&method==="DELETE")return json(await removeWishlist(db,await boundedJson(req,4096)));
     if(path==="/api/v2/loans"&&method==="GET"){
       await ensureManager(db);await ensureIdentity(db);
       const config=await aiOverrides(db,env);
