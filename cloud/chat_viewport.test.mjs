@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import vm from "node:vm";
 import {page,script} from "./manager_ui.mjs";
 test("chat history and pending drafts scroll independently of the composer",()=>{
- assert.match(page,/V2\.7\.1/);
+ assert.match(page,/V2\.8/);
  const start=page.indexOf('id="chatScroll"');
  const pending=page.indexOf('id="pendingChat"');
  const jump=page.indexOf('id="chatJump"');
