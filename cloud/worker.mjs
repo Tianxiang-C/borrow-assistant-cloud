@@ -239,7 +239,7 @@ export async function runDaily(env, now = new Date(), push = pushServerChan) {
 async function api(req, env) {
   const url = new URL(req.url), path = url.pathname;
   if (path === "/health") return req.method === "GET" ? json({ ok: true }) : badMethod();
-  if (path === "/" || path === "/app" || path === "/app.js" || path === "/manifest.webmanifest" || path === "/icon.svg")
+  if (path === "/" || path === "/app" || path === "/app.js" || path === "/manifest.webmanifest" || path === "/icon.svg" || path === "/icon-192.png" || path === "/icon-512.png")
     return req.method === "GET" ? managerPage(path) : badMethod();
   if (path.startsWith("/auth/")) return authRoute(req, env);
   if (!env.DB) return json({ error: "not-configured" }, 503);
