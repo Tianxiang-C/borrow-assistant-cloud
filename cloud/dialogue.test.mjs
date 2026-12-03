@@ -84,5 +84,5 @@ test("history and stats are explicit read-only facts, not a source of authorizat
  });
 });
 test("V2.5 UI has compact review and natural confirmation guidance",()=>{
- assert.match(page,/V2\.7\.1/);assert.match(script,/都登记吧/);assert.match(script,/查看识别细节/);assert.doesNotThrow(()=>new vm.Script(script));
+ assert.match(page,/V2\.8/);assert.match(script,/都登记吧/);assert.match(script,/查看识别细节/);assert.doesNotThrow(()=>new vm.Script(script));
 });

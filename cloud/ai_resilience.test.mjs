@@ -60,5 +60,5 @@ test("policy and bounded safe history use additive SQLite schema",async()=>{
  }finally{raw.close();}
 });
 test("V2.4 UI parses and exposes explicit fallback settings",()=>{
- assert.match(page,/V2\.7\.1/);assert.match(script,/保存容错设置/);assert.match(script,/查询模型目录/);assert.match(script,/AI 调用记录/);assert.doesNotThrow(()=>new vm.Script(script));
+ assert.match(page,/V2\.8/);assert.match(script,/保存容错设置/);assert.match(script,/查询模型目录/);assert.match(script,/AI 调用记录/);assert.doesNotThrow(()=>new vm.Script(script));
 });

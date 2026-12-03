@@ -86,5 +86,5 @@ test("explicit chat settings use no model; preserve pending drafts and reject st
  }finally{raw.close();}
 });
 test("UI has scheduling, manual tests, history and collapsible AI panel",()=>{
- assert.match(page,/V2\.7\.1/);assert.match(page,/id="reminder_time"/);assert.match(page,/通知记录/);assert.match(page,/测试微信/);assert.doesNotThrow(()=>new vm.Script(script));
+ assert.match(page,/V2\.8/);assert.match(page,/id="reminder_time"/);assert.match(page,/通知记录/);assert.match(page,/测试微信/);assert.doesNotThrow(()=>new vm.Script(script));
 });

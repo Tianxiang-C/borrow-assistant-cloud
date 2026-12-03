@@ -30,6 +30,6 @@ test("model errors and malformed success responses are diagnosed instead of gene
  assert.equal(result.message,"你好");assert.equal(result.status,"preview-only");
 });
 test("UI exposes safe diagnostic and original-config comparison",()=>{
- assert.match(page,/V2\.7\.1/);assert.match(script,/测试原配置/);assert.match(script,/source:"worker"/);
+ assert.match(page,/V2\.8/);assert.match(script,/测试原配置/);assert.match(script,/source:"worker"/);
  assert.match(script,/ai-quota/);assert.doesNotThrow(()=>new vm.Script(script));
 });
