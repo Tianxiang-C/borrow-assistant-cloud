@@ -245,9 +245,10 @@ function wishlistReview(result){
   const card=node("div",undefined,"draft"),lab=node("label",undefined,"row"),check=node("input");check.type="checkbox";check.checked=!book.possible_duplicate;lab.append(check,node("strong",book.title));card.append(lab);
   const status=node("p",book.possible_duplicate?"疑似重复收藏，请核对后决定是否勾选。":"","muted");card.append(status);
   if(book.warnings?.length)card.append(node("p","有字段格式不明确，已留空，请核对。","muted"));
-  const details=node("details"),summary=node("summary","核对 / 编辑书目信息");details.append(summary);const values={};
-  for(const [k,label,max] of wishlistFields){const field=node("label",undefined,"field"),el=node(k==="note"?"textarea":"input");el.maxLength=max;el.value=book[k]||"";field.append(node("span",label),el);details.append(field);values[k]=el;el.addEventListener("input",()=>{if(k==="title")lab.lastChild.textContent=el.value||"未填写书名";});}
-  card.append(details);form.append(card);rows.push({id:crypto.randomUUID(),check,values,status,card});
+  const meta=node("div",undefined,"muted");card.append(meta);const details=node("details"),summary=node("summary","核对 / 编辑书目信息");details.append(summary);const values={};
+  const updateMeta=()=>{meta.textContent=wishlistFields.filter(([k])=>k!=="title"&&values[k]?.value).map(([k,label])=>label.split("（")[0]+"："+values[k].value).join(" · ")||"其余书目信息未识别。";};
+  for(const [k,label,max] of wishlistFields){const field=node("label",undefined,"field"),el=node(k==="note"?"textarea":"input");el.maxLength=max;el.value=book[k]||"";field.append(node("span",label),el);details.append(field);values[k]=el;el.addEventListener("input",()=>{if(k==="title")lab.lastChild.textContent=el.value||"未填写书名";updateMeta();});}
+  updateMeta();card.append(details);form.append(card);rows.push({id:crypto.randomUUID(),check,values,status,card});
  }
  const save=node("button","确认收藏所选图书","primary");save.type="submit";form.append(save,btn("放弃预览",()=>{if(!wishlistImportBusy)root.replaceChildren();}));
  form.addEventListener("submit",async ev=>{

@@ -20,7 +20,7 @@ export function cleanWishlist(input){
  if(out.barcode&&!/^[A-Za-z0-9][A-Za-z0-9._/-]{0,79}$/.test(out.barcode))throw error("invalid-barcode");
  out.isbn=out.isbn.replace(/[\s-]/g,"").toUpperCase();
  if(out.isbn&&!/^(?:\d{9}[\dX]|\d{13})$/.test(out.isbn))throw error("wishlist-invalid-isbn");
- out.floor=out.floor||floorOf(out.location);
+ out.floor=floorOf(out.floor)||out.floor||floorOf(out.location);
  return out;
 }
 export async function ensureWishlist(db){
